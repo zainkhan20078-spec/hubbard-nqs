@@ -1,0 +1,41 @@
+{
+ "out": "runs/abl_damp1e-3_lr10_clip10",
+ "Lx": 4,
+ "Ly": 4,
+ "pbc": false,
+ "ne": 7,
+ "Us": [
+  8.0
+ ],
+ "stages": "C",
+ "adam": 0,
+ "sr": [
+  250
+ ],
+ "init": "runs/stripe_val4x4_ky2/stageB_sr.msgpack",
+ "features": 48,
+ "blocks": 3,
+ "n_det": 8,
+ "start": "shell",
+ "ky": 2,
+ "refl": 0,
+ "xstep": 0,
+ "gen": false,
+ "no_flip": false,
+ "mag": false,
+ "pin": 0.0,
+ "pin_right": 0,
+ "n_samples": 2048,
+ "n_chains": 64,
+ "chunk": 512,
+ "sweep": 32,
+ "discard": 2,
+ "p_swap": 0.3,
+ "lr_adam": 0.001,
+ "lr_sr": 0.1,
+ "clip": 10.0,
+ "diag_shift": 0.001,
+ "spin_pen": 0.1,
+ "snap": [],
+ "seed": 0
+}

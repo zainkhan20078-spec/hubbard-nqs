@@ -1,0 +1,46 @@
+{
+ "out": "runs/stripe_8x4_cyl_ky0",
+ "Lx": 8,
+ "Ly": 4,
+ "pbc": false,
+ "ne": 14,
+ "Us": [
+  8.0
+ ],
+ "stages": "C",
+ "adam": 300,
+ "sr": [
+  600
+ ],
+ "init": "",
+ "features": 48,
+ "blocks": 3,
+ "n_det": 8,
+ "start": "shell",
+ "ky": 0,
+ "refl": 0,
+ "xstep": 0,
+ "gen": true,
+ "no_flip": false,
+ "mag": false,
+ "pin": 0.0,
+ "pin_right": 0,
+ "n_samples": 2048,
+ "n_chains": 64,
+ "chunk": 512,
+ "sweep": 64,
+ "discard": 2,
+ "p_swap": 0.3,
+ "lr_adam": 0.001,
+ "lr_sr": 0.1,
+ "clip": 10.0,
+ "diag_shift": 0.001,
+ "spin_pen": 0.1,
+ "snap": [
+  0.05,
+  0.1,
+  0.25,
+  0.5
+ ],
+ "seed": 0
+}

@@ -1,0 +1,11 @@
+=== attempt 1 2026-12-28 23:57:19
+2026-12-29 00:01:23 runs/val_pairs_4x4 batch 0 233s total 0.06 h vram 0.19
+2026-12-29 00:05:00 runs/val_pairs_4x4 batch 1 217s total 0.13 h vram 0.19
+2026-12-29 00:07:44 runs/val_pairs_4x4 batch 2 163s total 0.17 h vram 0.19
+2026-12-29 00:11:01 runs/val_pairs_4x4 batch 3 197s total 0.23 h vram 0.19
+2026-12-29 00:14:10 runs/val_pairs_4x4 batch 4 189s total 0.28 h vram 0.19
+2026-12-29 00:18:14 runs/val_pairs_4x4 batch 5 244s total 0.35 h vram 0.19
+2026-12-29 00:20:30 runs/val_pairs_4x4 batch 6 136s total 0.38 h vram 0.19
+2026-12-29 00:23:13 runs/val_pairs_4x4 batch 7 163s total 0.43 h vram 0.19
+runs/val_pairs_4x4 n=32768 vv_conn e-3 1.50(0.23) 0.10(0.29) -0.17(0.27)  vh_conn e-3 -1.34(0.20) -0.31(0.51)
+PAIRS DONE

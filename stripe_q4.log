@@ -1,0 +1,26 @@
+[2026-12-27 16:23:38] start runs/stripe_8x4_cyl_ky2
+[2026-12-28 00:25:25] start runs/stripe_8x4_cyl_ky2
+done: wall 397.1 min, peak VRAM 4.29 GiB, params 187080, OOM events 0
+stageC_sr    U=8 E/N=-0.730875(0.000086) var/N=0.06023 D=0.04170 Rhat=1.0001 S2=0.0449(0.0160) hole(x)=[0.0589, 0.1069, 0.1615, 0.1777, 0.1789, 0.157, 0.1039, 0.0551] 1759s
+   extrapolation U=8: E0/N=-0.733937(0.001642) chi2/dof=2.1
+stageB_sr    U=4 E/N=-0.992369(0.000046) var/N=0.01718 D=0.09895 Rhat=1.0001 S2=0.0273(0.0063) hole(x)=[0.0895, 0.0962, 0.1548, 0.1603, 0.1604, 0.1531, 0.0964, 0.0893] 1771s
+done: wall 397.1 min, peak VRAM 0.00 GiB, params -, OOM events 0
+   extrapolation U=8: E0/N=-0.733937(0.001642) chi2/dof=2.1
+   extrapolation U=4: E0/N=-0.996469(0.001712) chi2/dof=7.7
+stageA_sr    U=2 E/N=-1.232444(0.000026) var/N=0.00570 D=0.14309 Rhat=1.0000 S2=0.0092(0.0031) hole(x)=[0.109, 0.0797, 0.1584, 0.1533, 0.1533, 0.1571, 0.081, 0.1081] 1749s
+   extrapolation U=2: E0/N=-1.233249(0.000106) chi2/dof=0.4
+[2026-12-28 01:19:52] end runs/stripe_8x4_cyl_ky2 rc=0
+[2026-12-28 01:19:52] start runs/stripe_8x4_cyl_ky0
+done: wall 319.2 min, peak VRAM 4.29 GiB, params 187080, OOM events 0
+stageC_sr    U=8 E/N=-0.720912(0.000072) var/N=0.04529 D=0.04178 Rhat=0.9999 S2=0.0891(0.0108) hole(x)=[0.0839, 0.109, 0.1544, 0.156, 0.1543, 0.1529, 0.1077, 0.0818] 1749s
+[2026-12-28 07:41:49] end runs/stripe_8x4_cyl_ky0 rc=0
+lowest cylinder: runs/stripe_8x4_cyl_ky2 (ky 2)
+[2026-12-28 07:41:49] start runs/stripe_8x4_cyl_walls1
+done: wall 311.7 min, peak VRAM 4.29 GiB, params 187080, OOM events 0
+stageC_sr    U=8 E/N=-0.730259(0.000079) var/N=0.04916 D=0.04178 Rhat=1.0001 S2=0.0609(0.0109) hole(x)=[0.0537, 0.1025, 0.1549, 0.1772, 0.1774, 0.1615, 0.1108, 0.0621] 2115s
+[2026-12-28 14:21:16] end runs/stripe_8x4_cyl_walls1 rc=0
+[2026-12-28 14:21:16] start runs/stripe_8x4_cyl_pin
+done: wall 47.2 min, peak VRAM 4.29 GiB, params 187080, OOM events 0
+stageC_sr    U=8 E/N=-0.739308(0.000061) var/N=0.02827 D=0.04090 Rhat=1.0002 S2=1.9104(0.0309) hole(x)=[0.0371, 0.0937, 0.1507, 0.184, 0.186, 0.1717, 0.1138, 0.0631] 1895s
+[2026-12-28 15:42:38] end runs/stripe_8x4_cyl_pin rc=0
+[2026-12-28 15:42:38] start runs/stripe_8x4_pbc

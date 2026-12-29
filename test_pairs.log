@@ -1,0 +1,17 @@
+sampling done
+off_diagonal done
+rung-rung max diff (must be ~0): 0.00e+00 of 3.85e-01
+one-body max diff: 0.00e+00
+rung-leg mean: old -0.00378 new -0.00448 (different estimators, same configurations)
+runs/_missing: no trained U=8 state, skipped
+2026-12-28 16:11:44 runs/_test_pairs batch 0 206s total 0.06 h vram 0.00
+runs/_test_pairs n=128 vv_conn e-3 0.78(0.46) 10.54(9.97) -2.49(2.11)  vh_conn e-3 -0.14(1.03) 0.09(0.65)
+PAIRS DONE
+runs/_test_pairs n=128 vv_conn e-3 0.78(0.46) 10.54(9.97) -2.49(2.11)  vh_conn e-3 -0.14(1.03) 0.09(0.65)
+PAIRS DONE
+batches 1 -> 1
+Traceback (most recent call last):
+  File "./test_pairs.py", line 15, in <module>
+    pair_stripe.main(["--runs", dst, "--hours", "0.02", "--n", "128", "--chains", "64"]); f = sorted(glob.glob(dst + "/pairs_*.npz")); print("batches", n1, "->", len(f)); assert len(f) > n1 >= 1
+                                                                                                                                                                                  ^^^^^^^^^^^^^^^^
+AssertionError

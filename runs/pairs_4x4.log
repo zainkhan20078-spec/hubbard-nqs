@@ -1,0 +1,20 @@
+=== attempt 1 2026-12-29 00:35:06
+2026-12-29 00:39:55 runs/val_pairs_4x4 batch 8 284s total 0.51 h vram 0.19
+2026-12-29 00:43:58 runs/val_pairs_4x4 batch 9 242s total 0.57 h vram 0.19
+2026-12-29 00:48:01 runs/val_pairs_4x4 batch 10 243s total 0.64 h vram 0.19
+2026-12-29 00:50:23 runs/val_pairs_4x4 batch 11 142s total 0.68 h vram 0.19
+2026-12-29 00:52:39 runs/val_pairs_4x4 batch 12 135s total 0.72 h vram 0.19
+2026-12-29 00:56:41 runs/val_pairs_4x4 batch 13 242s total 0.79 h vram 0.19
+2026-12-29 00:58:58 runs/val_pairs_4x4 batch 14 136s total 0.82 h vram 0.19
+2026-12-29 01:01:13 runs/val_pairs_4x4 batch 15 136s total 0.86 h vram 0.19
+runs/val_pairs_4x4 n=65536 vv_conn e-3 0.97(0.17) 0.23(0.21) -0.54(0.32)  vh_conn e-3 -1.23(0.16) -0.30(0.28)
+   check: kinetic energy from the one-body matrix -15.996, measured -15.998616740731016
+PAIRS DONE
+=== attempt 1 2026-12-29 01:13:15
+runs/val_pairs_4x4 n=65536 vv_conn e-3 0.97(0.17) 0.23(0.21) -0.54(0.32)  vh_conn e-3 -1.23(0.16) -0.30(0.28)
+   check: kinetic energy from the one-body matrix -15.996, measured -15.998616740731016
+PAIRS DONE
+=== attempt 1 2026-12-29 01:35:29
+runs/val_pairs_4x4 n=65536 vv_conn e-3 0.97(0.17) 0.23(0.21) -0.54(0.32)  vh_conn e-3 -1.23(0.16) -0.30(0.28)
+   check: kinetic energy from the one-body matrix -15.996, measured -15.998616740731016
+PAIRS DONE

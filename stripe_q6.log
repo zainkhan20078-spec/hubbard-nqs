@@ -1,0 +1,25 @@
+[2026-12-28 20:23:50] start runs/stripe_8x4_pbc
+done: wall 379.0 min, peak VRAM 4.29 GiB, params 187080, OOM events 0
+stageC_sr    U=8 E/N=-0.760897(0.000065) var/N=0.03740 D=0.04333 Rhat=0.9999 S2=0.1220(0.0128) hole(x)=[0.1258, 0.1257, 0.1273, 0.1275, 0.1235, 0.1208, 0.1228, 0.1266] 3887s
+[2026-12-28 23:57:19] end runs/stripe_8x4_pbc rc=0
+[2026-12-28 23:57:19] start pairing check 4x4
+[2026-12-29 00:23:20] 4x4 rc=0
+[2026-12-29 00:23:20] start pairing 8x4
+[2026-12-29 00:24:58] stopped by hand: bug in Mover (one-body moves), see notes
+[2026-12-29 00:35:06] start pairing check 4x4
+[2026-12-29 01:01:20] 4x4 rc=0
+[2026-12-29 01:01:20] start pairing 8x4
+[2026-12-29 01:02:24] paused by hand: exact enumeration of the 4x4 network state
+[2026-12-29 01:13:15] start pairing check 4x4
+[2026-12-29 01:13:25] 4x4 rc=0
+[2026-12-29 01:13:25] start pairing 8x4
+[2026-12-29 01:32:53] restarted by hand: one-body matrix only once per run (faster)
+[2026-12-29 01:35:29] start pairing check 4x4
+[2026-12-29 01:35:35] 4x4 rc=0
+[2026-12-29 01:35:35] start pairing 8x4
+runs/stripe_8x4_cyl_ky2 n=24576 vv_conn e-3 -1.05(0.25) 0.38(0.12) 0.24(0.11) 0.29(0.12) 0.07(0.13) -0.02(0.13) 0.05(0.11)  vh_conn e-3 -0.59(0.19) -0.19(0.12) -0.26(0.21) -0.15(0.13) -0.58(0.43) -0.05(0.10)
+runs/stripe_8x4_cyl_walls1 n=24576 vv_conn e-3 -1.13(0.19) 0.15(0.17) 0.07(0.12) 0.20(0.12) 0.49(0.46) -0.01(0.09) 0.14(0.07)  vh_conn e-3 -0.73(0.15) -0.34(0.13) -0.06(0.15) -0.17(0.14) 0.15(0.15) -0.25(0.17)
+runs/stripe_8x4_cyl_ky0 n=24576 vv_conn e-3 -1.08(0.22) 0.57(0.27) 0.09(0.17) -0.08(0.12) 0.29(0.09) 0.10(0.08) 0.34(0.18)  vh_conn e-3 -1.05(0.27) -0.41(0.17) -0.34(0.20) -0.28(0.08) -0.05(0.13) -0.30(0.12)
+runs/stripe_8x4_pbc n=20480 vv_conn e-3 0.24(0.18) -0.13(0.19) 0.04(0.15) -0.00(0.25)  vh_conn e-3 -0.96(0.14) -0.50(0.15) -0.34(0.13)
+PAIRS DONE
+pairs done

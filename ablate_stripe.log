@@ -1,0 +1,17 @@
+base                   rel.err -3.720% -0.963% -0.921% -1.029% -0.973% | last 50: var/N 0.0509 S2 0.021 acc 0.28 1.48s/step
+clip10                 rel.err -2.071% -0.912% -1.939% -1.519% -0.760% | last 50: var/N 0.0265 S2 0.018 acc 0.29 1.45s/step
+damp1e-3               rel.err -6.852% -1.431% -1.041% -0.960% -1.030% | last 50: var/N 0.0376 S2 0.015 acc 0.29 1.54s/step
+damp1e-3_lr10_clip10   rel.err -2.592% -0.730% -0.530% -0.439% -0.396% | last 50: var/N 0.0153 S2 0.011 acc 0.28 1.52s/step
+nopen                  rel.err -3.666% -0.930% -0.794% -0.831% -0.806% | last 50: var/N 0.0348 S2 0.000 acc 0.28 1.16s/step
+refl                   rel.err -3.335% -0.750% -0.654% -0.555% -0.551% | last 50: var/N 0.0273 S2 0.015 acc 0.28 2.97s/step
+samples8k              rel.err -3.791% -1.016% -1.973% -1.656% -1.504% | last 50: var/N 0.0678 S2 0.031 acc 0.30 1.08s/step
+direct                 rel.err -1.484% -1.061% -0.895% -0.863% -0.848% | last 50: var/N 0.0394 S2 0.020 acc 0.28 1.41s/step
+direct_gen             rel.err -0.752% -0.535% -0.407% -0.373% -0.372% | last 50: var/N 0.0216 S2 0.007 acc 0.29 1.87s/step
+/root/nqs_env/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/root/nqs_env/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+IndexError: list index out of range
+ablation done

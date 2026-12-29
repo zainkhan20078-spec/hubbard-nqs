@@ -1,0 +1,17 @@
+start_states_28x28 old: matrices 4000, NaN 17, relative error median 3.9e-06 max 1.6e+08
+start_states_28x28 new: matrices 4000, NaN 0, relative error median 8.9e-07 max 2.2e+01
+regular            old: matrices 64, NaN 0, relative error median 6.7e-07 max 5.0e-06
+regular            new: matrices 64, NaN 0, relative error median 3.7e-07 max 1.1e-06
+singular           old: matrices 64, NaN 0, relative error median 8.0e-01 max 6.1e+01
+singular           new: matrices 64, NaN 0, relative error median 6.8e-07 max 2.4e-06
+doubly_singular    old: matrices 64, NaN 1, relative error median 1.0e-07 max 5.8e-06
+doubly_singular    new: matrices 64, NaN 0, relative error median 6.0e-08 max 8.4e-07
+start_state_zeros  old: matrices 256, NaN 4, relative error median 1.4e+00 max 2.5e+07
+start_state_zeros  new: matrices 256, NaN 0, relative error median 8.6e-07 max 4.7e-06
+FAIL
+28x28: own scale median 1.1e-01 max 2.2e+01 | error / own scale: median 7.8e-07 99.9% 4.3e+00 max 9.0e+00
+   worst: own/median 1.5e-14 err/median 9.0e-06 sv [3.45772356e-01 1.51812328e-16 7.93412436e-17]
+   worst: own/median 4.7e-14 err/median 5.8e-06 sv [3.08479155e-01 4.34437773e-16 1.04321278e-16]
+   worst: own/median 1.8e-14 err/median 4.8e-06 sv [1.43863748e-01 4.58734048e-16 3.04158138e-16]
+   worst: own/median 2.5e-14 err/median 4.4e-06 sv [3.05444181e-01 2.08344718e-16 1.45159981e-16]
+28x28 FAIL

@@ -1,0 +1,10 @@
+{
+ "summary": "<b>Pairing: weak.</b> On the cylinder the d-wave part of the pair correlation is small but above zero (3 to 7 error bars) beyond neighbouring bonds, about equally with and without the stripe. The s-wave part is zero within errors. The lattice is too short, and the states not accurate enough, to say whether pairs stay linked over long distances. This is no evidence for superconductivity.",
+ "result": [
+  "<b>What is seen.</b> In all three cylinder states the d-wave average is above zero, by 2.9 (ky = π), 3.3 (stripe start) and 7.2 (ky = 0) error bars, and the s-wave average is zero within errors. So a weak d-wave pattern exists in these states. On the torus the sign is the same, but at 2.3 error bars, and the s-wave average is just as far from zero, so nothing is established there.",
+  "<b>What the stripe does.</b> The ky = 0 state, which has no spin flip, has the largest average. Its lead over the two ky = π runs is about 1.3 error bars, so no effect of the stripe on pairing is shown.",
+  "<b>What is not seen.</b> At single distances most values are only one to three error bars from zero. The fall-off with distance cannot be measured from them, and no decay length is given. Between neighbouring vertical bonds the connected value is negative on the 8×4 cylinder (about −1.1), against the d-wave pattern, while it is positive on 4×4. I have no tested explanation for that.",
+  "<b>How far to trust it.</b> The two ky = π runs agree with each other (χ² 9.1 for 13 values), and the two halves of the data agree in every cylinder run. The torus halves agree less well (χ² 14.4 for 7 values, a 4 to 5% chance). The kinetic energies in the table agree within two error bars. None of this removes the error of the state itself: on 4×4 that was 31% for neighbouring vertical bonds, and values as small as the ones here can be off by about their full size, as the small 4×4 values in section 7.1 show."
+ ],
+ "lit": "The weak d-wave signal here does not contradict that: an 8-column lattice cannot tell a slow fall-off from a fast one."
+}

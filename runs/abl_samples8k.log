@@ -1,0 +1,69 @@
+warm start from runs/stripe_val4x4_ky2/stageB_sr.msgpack
+{'out': 'runs/abl_samples8k', 'Lx': 4, 'Ly': 4, 'pbc': False, 'ne': 7, 'Us': [8.0], 'stages': 'C', 'adam': 0, 'sr': [250], 'init': 'runs/stripe_val4x4_ky2/stageB_sr.msgpack', 'features': 48, 'blocks': 3, 'n_det': 8, 'start': 'shell', 'ky': 2, 'refl': 0, 'xstep': 0, 'gen': False, 'no_flip': False, 'mag': False, 'pin': 0.0, 'pin_right': 0, 'n_samples': 8192, 'n_chains': 256, 'chunk': 512, 'sweep': 32, 'discard': 2, 'p_swap': 0.3, 'lr_adam': 0.001, 'lr_sr': 0.05, 'clip': 1.0, 'diag_shift': 0.01, 'spin_pen': 0.1, 'snap': [], 'seed': 0}
+online_statistics: chain_length=32, exponential moving average window: 50, decay=0.500
+W1227 14:17:21.680902   22878 hlo_rematerialization.cc:3925] Can't reduce memory use below 1.98GiB (2126997094 bytes) by rematerialization; only reduced to 4.58GiB (4915986448 bytes), down from 4.58GiB (4915986448 bytes) originally
+W1227 14:17:21.729700   22895 hlo_rematerialization.cc:3925] Can't reduce memory use below 1.98GiB (2126997094 bytes) by rematerialization; only reduced to 4.58GiB (4915986448 bytes), down from 4.58GiB (4915986448 bytes) originally
+W1227 14:17:21.749115   22883 hlo_rematerialization.cc:3925] Can't reduce memory use below 1.98GiB (2126997094 bytes) by rematerialization; only reduced to 4.58GiB (4915986448 bytes), down from 4.58GiB (4915986448 bytes) originally
+W1227 14:17:21.780387   22883 hlo_rematerialization.cc:3925] Can't reduce memory use below 1.98GiB (2126997094 bytes) by rematerialization; only reduced to 4.58GiB (4915986448 bytes), down from 4.58GiB (4915986448 bytes) originally
+W1227 14:17:21.788857   22890 hlo_rematerialization.cc:3925] Can't reduce memory use below 1.98GiB (2126997094 bytes) by rematerialization; only reduced to 4.58GiB (4915986448 bytes), down from 4.58GiB (4915986448 bytes) originally
+W1227 14:17:21.798014   22875 hlo_rematerialization.cc:3925] Can't reduce memory use below 1.98GiB (2126997094 bytes) by rematerialization; only reduced to 4.58GiB (4915986448 bytes), down from 4.58GiB (4915986448 bytes) originally
+W1227 14:17:21.820755   22876 hlo_rematerialization.cc:3925] Can't reduce memory use below 1.98GiB (2126997094 bytes) by rematerialization; only reduced to 4.58GiB (4915986448 bytes), down from 4.58GiB (4915986448 bytes) originally
+W1227 14:17:21.830372   22875 hlo_rematerialization.cc:3925] Can't reduce memory use below 1.98GiB (2126997094 bytes) by rematerialization; only reduced to 4.58GiB (4915986448 bytes), down from 4.58GiB (4915986448 bytes) originally
+W1227 14:17:22.328823   22880 bfc_allocator.cc:504] Allocator (GPU_0_bfc) ran out of memory trying to allocate 4.34GiB from the upper end with freed_by_count=0. The caller indicates that this is not a failure, but this may mean that there could be performance gains if more memory were available.
+W1227 14:17:22.423674   22880 bfc_allocator.cc:504] Allocator (GPU_0_bfc) ran out of memory trying to allocate 4.34GiB from the upper end with freed_by_count=0. The caller indicates that this is not a failure, but this may mean that there could be performance gains if more memory were available.
+W1227 14:17:22.426852   22880 bfc_allocator.cc:504] Allocator (GPU_0_bfc) ran out of memory trying to allocate 4.34GiB from the upper end with freed_by_count=0. The caller indicates that this is not a failure, but this may mean that there could be performance gains if more memory were available.
+W1227 14:17:22.428724   22880 bfc_allocator.cc:504] Allocator (GPU_0_bfc) ran out of memory trying to allocate 4.34GiB from the upper end with freed_by_count=0. The caller indicates that this is not a failure, but this may mean that there could be performance gains if more memory were available.
+W1227 14:17:22.430185   22880 bfc_allocator.cc:504] Allocator (GPU_0_bfc) ran out of memory trying to allocate 4.34GiB from the upper end with freed_by_count=0. The caller indicates that this is not a failure, but this may mean that there could be performance gains if more memory were available.
+W1227 14:17:22.431757   22880 bfc_allocator.cc:504] Allocator (GPU_0_bfc) ran out of memory trying to allocate 4.34GiB from the upper end with freed_by_count=0. The caller indicates that this is not a failure, but this may mean that there could be performance gains if more memory were available.
+W1227 14:17:22.433239   22880 bfc_allocator.cc:504] Allocator (GPU_0_bfc) ran out of memory trying to allocate 4.34GiB from the upper end with freed_by_count=0. The caller indicates that this is not a failure, but this may mean that there could be performance gains if more memory were available.
+W1227 14:17:22.435111   22880 bfc_allocator.cc:504] Allocator (GPU_0_bfc) ran out of memory trying to allocate 4.34GiB from the upper end with freed_by_count=0. The caller indicates that this is not a failure, but this may mean that there could be performance gains if more memory were available.
+W1227 14:21:32.220323   22742 hlo_rematerialization.cc:3925] Can't reduce memory use below 6.08GiB (6525960330 bytes) by rematerialization; only reduced to 8.90GiB (9556849505 bytes), down from 8.90GiB (9556849505 bytes) originally
+W1227 14:21:42.958229   22742 bfc_allocator.cc:743] Allocator (GPU_0_bfc) ran out of memory trying to allocate 8.90GiB (rounded to 9555729408) from the upper end requested by op 
+If this is caused by memory fragmentation, the environment variable 'TF_GPU_ALLOCATOR=cuda_malloc_async' may improve the situation.
+Current allocation summary follows.
+W1227 14:21:42.962495   22742 bfc_allocator.cc:754] ___________________________________________________________________________________________________*
+!! OOM -> chunk=256 n_samples=8192, resuming from checkpoint
+online_statistics: chain_length=32, exponential moving average window: 50, decay=0.500
+W1227 14:22:09.493629   22742 hlo_rematerialization.cc:3925] Can't reduce memory use below 6.08GiB (6525960330 bytes) by rematerialization; only reduced to 8.90GiB (9556849505 bytes), down from 8.90GiB (9556849505 bytes) originally
+W1227 14:22:20.124421   22742 bfc_allocator.cc:743] Allocator (GPU_0_bfc) ran out of memory trying to allocate 8.90GiB (rounded to 9555728384) from the upper end requested by op 
+If this is caused by memory fragmentation, the environment variable 'TF_GPU_ALLOCATOR=cuda_malloc_async' may improve the situation.
+Current allocation summary follows.
+W1227 14:22:20.128787   22742 bfc_allocator.cc:754] ___________________________________________________________________________________________________*
+!! OOM -> chunk=128 n_samples=8192, resuming from checkpoint
+online_statistics: chain_length=32, exponential moving average window: 50, decay=0.500
+W1227 14:22:47.315176   22742 hlo_rematerialization.cc:3925] Can't reduce memory use below 6.08GiB (6525960330 bytes) by rematerialization; only reduced to 8.90GiB (9556849505 bytes), down from 8.90GiB (9556849505 bytes) originally
+W1227 14:22:57.912347   22742 bfc_allocator.cc:743] Allocator (GPU_0_bfc) ran out of memory trying to allocate 8.90GiB (rounded to 9555726848) from the upper end requested by op 
+If this is caused by memory fragmentation, the environment variable 'TF_GPU_ALLOCATOR=cuda_malloc_async' may improve the situation.
+Current allocation summary follows.
+W1227 14:22:57.914883   22742 bfc_allocator.cc:754] ___________________________________________________________________________________________________*
+!! OOM -> chunk=64 n_samples=8192, resuming from checkpoint
+online_statistics: chain_length=32, exponential moving average window: 50, decay=0.500
+W1227 14:23:25.079192   22742 hlo_rematerialization.cc:3925] Can't reduce memory use below 6.08GiB (6525960330 bytes) by rematerialization; only reduced to 8.90GiB (9556849505 bytes), down from 8.90GiB (9556849505 bytes) originally
+W1227 14:23:35.699773   22742 bfc_allocator.cc:743] Allocator (GPU_0_bfc) ran out of memory trying to allocate 8.90GiB (rounded to 9555726336) from the upper end requested by op 
+If this is caused by memory fragmentation, the environment variable 'TF_GPU_ALLOCATOR=cuda_malloc_async' may improve the situation.
+Current allocation summary follows.
+W1227 14:23:35.701684   22742 bfc_allocator.cc:754] ___________________________________________________________________________________________________*
+!! OOM -> chunk=64 n_samples=4096, resuming from checkpoint
+online_statistics: chain_length=16, exponential moving average window: 50, decay=0.680
+W1227 14:25:08.562731   22742 hlo_rematerialization.cc:3925] Can't reduce memory use below 6.08GiB (6526115978 bytes) by rematerialization; only reduced to 6.49GiB (6966735713 bytes), down from 6.49GiB (6966735713 bytes) originally
+W1227 14:25:19.169434   22742 bfc_allocator.cc:743] Allocator (GPU_0_bfc) ran out of memory trying to allocate 6.49GiB (rounded to 6965612800) from the upper end requested by op 
+If this is caused by memory fragmentation, the environment variable 'TF_GPU_ALLOCATOR=cuda_malloc_async' may improve the situation.
+Current allocation summary follows.
+W1227 14:25:19.172152   22742 bfc_allocator.cc:754] ___________________________________________________________________________________________________*
+!! OOM -> chunk=64 n_samples=2048, resuming from checkpoint
+online_statistics: chain_length=8, exponential moving average window: 50, decay=0.840
+[C U=8 sr      0] E/N=-0.571218(0.006111) rel=+1.86e-01 var/N=0.9183 D=0.0913 Rhat=1.086 acc=0.41 S2=-0.002 27.43s vram=4.86G
+[C U=8 sr     20] E/N=-0.688867(0.001525) rel=+1.88e-02 var/N=0.0643 D=0.0447 Rhat=1.072 acc=0.31 S2=0.014 1.06s vram=4.86G
+[C U=8 sr     40] E/N=-0.695803(0.001140) rel=+8.97e-03 var/N=0.0375 D=0.0390 Rhat=1.070 acc=0.29 S2=0.022 1.08s vram=4.86G
+[C U=8 sr     60] E/N=-0.695727(0.001200) rel=+9.08e-03 var/N=0.0456 D=0.0401 Rhat=1.057 acc=0.29 S2=0.009 1.06s vram=4.86G
+[C U=8 sr     80] E/N=-0.693700(0.001182) rel=+1.20e-02 var/N=0.0450 D=0.0399 Rhat=1.053 acc=0.29 S2=0.022 1.10s vram=4.86G
+[C U=8 sr    100] E/N=-0.694928(0.001613) rel=+1.02e-02 var/N=0.0809 D=0.0454 Rhat=1.067 acc=0.30 S2=0.017 1.06s vram=4.86G
+[C U=8 sr    120] E/N=-0.688826(0.001755) rel=+1.89e-02 var/N=0.0835 D=0.0477 Rhat=1.077 acc=0.30 S2=0.046 1.05s vram=4.86G
+[C U=8 sr    140] E/N=-0.691977(0.001761) rel=+1.44e-02 var/N=0.0805 D=0.0447 Rhat=1.088 acc=0.30 S2=0.055 1.08s vram=4.86G
+[C U=8 sr    160] E/N=-0.689703(0.001631) rel=+1.77e-02 var/N=0.0786 D=0.0451 Rhat=1.086 acc=0.30 S2=0.031 1.08s vram=4.86G
+[C U=8 sr    180] E/N=-0.691521(0.001735) rel=+1.51e-02 var/N=0.0789 D=0.0463 Rhat=1.083 acc=0.31 S2=0.022 1.07s vram=4.86G
+[C U=8 sr    200] E/N=-0.690161(0.001583) rel=+1.70e-02 var/N=0.0620 D=0.0451 Rhat=1.087 acc=0.30 S2=0.038 1.16s vram=4.86G
+[C U=8 sr    220] E/N=-0.691838(0.001466) rel=+1.46e-02 var/N=0.0680 D=0.0436 Rhat=1.069 acc=0.30 S2=0.038 1.11s vram=4.86G
+[C U=8 sr    240] E/N=-0.689699(0.001690) rel=+1.77e-02 var/N=0.0753 D=0.0444 Rhat=1.072 acc=0.30 S2=0.041 1.10s vram=4.86G
+[C U=8 sr    249] E/N=-0.692407(0.001575) rel=+1.38e-02 var/N=0.0808 D=0.0449 Rhat=1.070 acc=0.30 S2=0.043 1.08s vram=4.86G
+done: wall 5.0 min, peak VRAM 4.86 GiB, params 141704, OOM events 5
