@@ -1,0 +1,27 @@
+{
+ "out": "runs/main",
+ "stages": "ABC",
+ "adam": 300,
+ "sr": [
+  600,
+  600,
+  1000
+ ],
+ "features": 24,
+ "blocks": 2,
+ "n_det": 2,
+ "symmetry": "full",
+ "n_samples": 2048,
+ "n_chains": 64,
+ "chunk": 512,
+ "sweep": 24,
+ "discard": 2,
+ "p_swap": 0.0,
+ "lr_adam": 0.001,
+ "lr_sr": 0.1,
+ "clip": 1.0,
+ "diag_shift": 0.001,
+ "momentum": 0.0,
+ "n_eval": 65536,
+ "seed": 0
+}

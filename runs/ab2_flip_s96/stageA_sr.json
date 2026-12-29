@@ -1,0 +1,1 @@
+{"cfg": {"n_samples": 2048, "chunk": 512, "p_swap": 0.0, "sweep": 96}, "done": ["A:adam", "A:sr"], "wall": 215.6141815185547, "progress": {}}
