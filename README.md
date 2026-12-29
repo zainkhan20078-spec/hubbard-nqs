@@ -32,6 +32,7 @@ This is a documented and checked laptop study, not a claim of a new method, a re
 9. [Repository map](#9-repository-map)
 10. [References](#10-references)
 11. [How this was made](#11-how-this-was-made)
+12. [License](#12-license)
 
 ## 1. The model
 
@@ -275,3 +276,7 @@ The software is built on [JAX](https://github.com/jax-ml/jax), [Flax](https://gi
 ## 11. How this was made
 
 The repository owner set the goals and constraints. The code, runs, analysis and reports were produced with Claude Code, an AI coding assistant, on the owner's laptop. The work has not been peer reviewed. The checks against exact results are in the reports and can be repeated from this repository.
+
+## 12. License
+
+[MIT](LICENSE), for everything in this repository: code, trained weights, data, notes, figures and reports.
