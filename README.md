@@ -35,7 +35,9 @@ This is a documented and checked laptop study, not a claim of a new method, a re
 
 ## 1. The model
 
-$$H = -t \sum_{\langle i,j\rangle,\sigma} \left( c^\dagger_{i\sigma} c_{j\sigma} + \mathrm{h.c.} \right) + U \sum_i n_{i\uparrow} n_{i\downarrow}$$
+```math
+H = -t \sum_{\langle i,j\rangle,\sigma} \left( c^\dagger_{i\sigma} c_{j\sigma} + \mathrm{h.c.} \right) + U \sum_i n_{i\uparrow} n_{i\downarrow}
+```
 
 Electrons hop between neighbouring sites (strength t = 1, the unit of all energies here) and pay an energy U when two of them share a site. Small U spreads the electrons out like waves. Large U keeps them apart and makes neighbouring spins point in opposite directions. With some electrons removed (doping), published work at U/t = 8 finds *stripes*: lines rich in holes, across which the up-down spin pattern reverses.
 
@@ -45,7 +47,9 @@ The difficulty is size. The wavefunction needs one number for every arrangement 
 
 **Wavefunction.** The network takes one arrangement of electrons and returns one number:
 
-$$\psi(n) = \sum_{g} \chi_g\, e^{J(gn)} \sum_k w_k \det\left[ \phi_k(g\,r_i;\, gn) \right]$$
+```math
+\psi(n) = \sum_{g} \chi_g\, e^{J(gn)} \sum_k w_k \det\left[ \phi_k(g\,r_i;\, gn) \right]
+```
 
 - **Slater determinants** give the sign change when two electrons are exchanged. They start from the U = 0 solution.
 - **Backflow:** a convolutional network makes every orbital depend on where all other electrons are.
