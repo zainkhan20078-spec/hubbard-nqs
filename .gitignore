@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+# Microsoft fonts used to build the PDFs: not redistributable, copy them from C:\Windows\Fonts
+report_assets/fonts/
+# 91 MB intermediate file, not read by any script; made by shell_analysis_6x6.py
+shell_6x6_doped.npz
+# copies of files that are already in this repository
+zips/
+# private hand-over notes
+CLAUDE.md
+START_HERE.txt
+# exact 4x4 network table (523 MB), made by enum_4x4.py
+runs/psi_net_4x4.npy

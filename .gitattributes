@@ -1,0 +1,7 @@
+# keep every file byte for byte as it was produced
+* -text
+*.png binary
+*.pdf binary
+*.npz binary
+*.npy binary
+*.msgpack binary
