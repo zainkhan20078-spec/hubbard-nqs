@@ -1,0 +1,9 @@
+warm start from runs/d6_one/stageC_sr.msgpack
+{'out': 'runs/c4v_A2', 'L': 6, 'ne': 16, 'Us': [8.0], 'stages': 'C', 'adam': 0, 'sr': [65], 'init': 'runs/d6_one/stageC_sr.msgpack', 'features': 32, 'blocks': 2, 'n_det': 2, 'orbitals': 'bloch', 'pg': 'A2', 'det2': 0.0, 'n_samples': 2048, 'n_chains': 64, 'chunk': 512, 'sweep': 72, 'discard': 2, 'p_swap': 0.3, 'lr_adam': 0.001, 'lr_sr': 0.03, 'clip': 1.0, 'diag_shift': 0.01, 'spin_pen': 0.0, 'snap': [], 'seed': 11}
+online_statistics: chain_length=32, exponential moving average window: 50, decay=0.500
+[C U=8 sr      0] E/N=-0.721770(0.000597) rel=+7.47e-03 var/N=0.0292 D=0.0443 Rhat=1.015 acc=0.25 42.56s vram=2.42G
+[C U=8 sr     20] E/N=-0.721181(0.000636) rel=+8.28e-03 var/N=0.0383 D=0.0440 Rhat=1.017 acc=0.26 18.40s vram=2.42G
+[C U=8 sr     40] E/N=-0.722580(0.000621) rel=+6.35e-03 var/N=0.0301 D=0.0443 Rhat=1.017 acc=0.25 18.44s vram=2.42G
+[C U=8 sr     60] E/N=-0.723088(0.000493) rel=+5.65e-03 var/N=0.0254 D=0.0426 Rhat=1.012 acc=0.25 18.25s vram=2.42G
+[C U=8 sr     64] E/N=-0.722645(0.000552) rel=+6.26e-03 var/N=0.0227 D=0.0432 Rhat=1.015 acc=0.25 18.26s vram=2.42G
+done: wall 20.3 min, peak VRAM 2.42 GiB, params 43994, OOM events 0

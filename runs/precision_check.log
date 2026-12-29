@@ -1,0 +1,13 @@
+{'run': 'runs/hubbard_6x6_hf2', 'state': 'stageC_sr', 'U': 8.0, 'n': 16384, 'E32': np.float64(-0.5270431329292974), 'E64': np.float64(-0.5270477490007894), 'mean_diff': '4.616e-06', 'mean_diff_err': '2.030e-06', 'rms_diff': '2.599e-04', 'median_abs': '1.527e-04', 'max_abs': '6.493e-03', 'stat_err': '1.052e-04'}
+{'run': 'runs/p6_both', 'state': 'stageC_sr', 'U': 8.0, 'n': 16384, 'E32': np.float64(-0.5272530101565939), 'E64': np.float64(-0.5272511465465092), 'mean_diff': '-1.864e-06', 'mean_diff_err': '2.114e-06', 'rms_diff': '2.706e-04', 'median_abs': '1.530e-04', 'max_abs': '2.590e-03', 'stat_err': '8.680e-05'}
+{'run': 'runs/hubbard_6x6_doped', 'state': 'stageC_sr', 'U': 8.0, 'n': 16384, 'E32': np.float64(-0.7217285573167314), 'E64': np.float64(-0.7217271150071538), 'mean_diff': '-1.442e-06', 'mean_diff_err': '2.912e-06', 'rms_diff': '3.727e-04', 'median_abs': '2.022e-04', 'max_abs': '1.183e-02', 'stat_err': '2.356e-04'}
+{'run': 'runs/hubbard_6x6_doped', 'state': 'stageA_sr', 'U': 2.0, 'n': 16384, 'E32': np.float64(-1.224781545247985), 'E64': np.float64(-1.2247835890751593), 'mean_diff': '2.044e-06', 'mean_diff_err': '1.334e-06', 'rms_diff': '1.707e-04', 'median_abs': '1.056e-04', 'max_abs': '2.307e-03', 'stat_err': '8.894e-05'}
+
+real	10m30.655s
+user	0m0.421s
+sys	0m1.389s
+2:- 26 Dec 2026, start 12:34. Machine: ASUS ProArt P16, RTX 4070 Laptop 8 GB, WSL2 Ubuntu (15 GB RAM visible), same pinned env.
+135:def parser():
+
+[exited with code 0]
+{'run': 'runs/hubbard_6x6_doped_c4v', 'state': 'stageC_sr', 'U': 8.0, 'n': 4096, 'E32': np.float64(-0.7220202216837698), 'E64': np.float64(-0.7220238414845033), 'mean_diff': '3.620e-06', 'mean_diff_err': '3.589e-06', 'rms_diff': '2.297e-04', 'median_abs': '1.089e-04', 'max_abs': '5.743e-03', 'stat_err': '4.496e-04'}

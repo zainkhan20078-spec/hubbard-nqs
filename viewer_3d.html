@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hubbard NQS live, 3D</title><style>
+:root{color-scheme:light;--bg:#f1f1ef;--card:#ffffffd9;--ink:#191919;--ink2:#5f5f5f;--line:#dcdcda;--node:#a9a9a6;--up:#257de0;--dn:#f47230;--pair:#00a383}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101113;--card:#1a1b1ed9;--ink:#efefef;--ink2:#a2a2a2;--line:#33353a;--node:#5b5e66;--up:#3f97f5;--dn:#f0762f;--pair:#12c29c}}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,sans-serif}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-3px}#gl:active{cursor:grabbing}
+.hud{position:fixed;background:var(--card);border-radius:10px;padding:10px 14px}
+#top{left:14px;top:14px;max-width:calc(100% - 28px)}h1{font-size:16px;margin:0}#state{color:var(--ink2);font-size:13px}.bar{height:4px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ink2)}
+#views{right:14px;top:14px;padding:5px;display:flex;gap:4px;flex-wrap:wrap}button,#views a{font:inherit;font-size:13px;border:0;border-radius:7px;padding:7px 12px;background:none;color:var(--ink);cursor:pointer;text-decoration:none}button:hover,#views a:hover{background:var(--line)}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#nums{left:14px;bottom:14px;display:grid;grid-template-columns:auto auto;gap:3px 18px;font-size:13px}#nums span{color:var(--ink2)}#nums b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+#side{right:14px;bottom:14px;width:290px;font-size:13px}#side p{margin:0 0 8px;color:var(--ink2)}.leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:8px}.leg i{display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:6px}#mini{width:100%;height:70px;display:block}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:4px 8px;border-radius:6px;display:none;white-space:nowrap}
+#stack{display:contents}@media(max-width:900px){#stack{position:fixed;left:10px;top:10px;right:10px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;pointer-events:none}#stack .hud{position:static;max-width:100%;pointer-events:auto}#top{width:min(100%,440px)}#side{width:auto;padding:8px 12px}#side p,#mini,#cap{display:none}.leg{margin:0}button,#views a{padding:6px 9px}#nums{left:10px;bottom:10px}}
+</style></head><body>
+<canvas id="gl" tabindex="0" aria-label="3D view of electrons on the 6 by 6 lattice. Drag or use the arrow keys to rotate, scroll or use plus and minus to zoom."></canvas>
+<div id="stack"><div class="hud" id="top"><h1 id="ttl">6×6 Hubbard, live in 3D</h1><div id="state">connecting…</div><div class="bar"><i id="prog"></i></div></div>
+<div class="hud" id="views"><button data-v="flat" aria-pressed="true">Sheet</button><button data-v="torus" aria-pressed="false">Torus</button><button data-v="spin" aria-pressed="false">Spin pattern</button><button id="spin" aria-pressed="true">Auto-rotate</button><a href="/">Charts</a></div>
+<div class="hud" id="side"><div class="leg" id="leg"></div><p id="help"></p><canvas id="mini"></canvas><div id="cap" style="color:var(--ink2)"></div></div></div><div class="hud" id="nums"><span>Energy per site</span><b id="nE">–</b><span>Published</span><b id="nX">–</b><span>Difference</span><b id="nR">–</b><span>Total spin S² (ideal 0)</span><b id="nS">–</b><span>Shared sites</span><b id="nD">–</b><span>GPU</span><b id="nG">–</b></div><div id="tip"></div>
+<script>
+const $=i=>document.getElementById(i),css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const cv=$('gl'),gl=cv.getContext('webgl2',{antialias:true,powerPreference:'low-power',alpha:false});
+let I=null,rows=[],W=null,anim=0,S={},view='flat',m=0,auto=!matchMedia('(prefers-reduced-motion:reduce)').matches,C={},bars=[],items=[],mouse=null;
+const cam={th:.65,ph:.62,r:11.5},HOP=150;
+function theme(){const h=v=>{const s=css(v);return[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)/255)};for(const k of['bg','up','dn','pair','node','line','ink2'])C[k]=h('--'+k)}theme();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{theme();legend();side()});
+
+// ---- small instanced renderer ------------------------------------------------------------------------------
+const VS=`#version 300 es
+in vec3 p,n,ip,sc,dir;in vec4 col;uniform mat4 vp;out vec3 N,P;out vec4 K;
+void main(){vec3 y=normalize(dir),a=abs(y.y)>.99?vec3(1,0,0):vec3(0,1,0),x=normalize(cross(a,y)),z=cross(x,y);mat3 M=mat3(x,y,z);P=ip+M*(p*sc);N=normalize(M*(n/sc));K=col;gl_Position=vp*vec4(P,1);}`;
+const FS=`#version 300 es
+precision highp float;in vec3 N,P;in vec4 K;uniform vec3 eye,bg;uniform float far;out vec4 o;
+void main(){vec3 n=normalize(N),l=normalize(vec3(.45,1.,.55)),v=normalize(eye-P);float d=max(dot(n,l),0.),s=pow(max(dot(n,normalize(l+v)),0.),48.);vec3 c=K.rgb*(.42+.2*n.y+.55*d)+.32*s;o=vec4(mix(c,bg,clamp((length(eye-P)-far)/16.,0.,.6)),K.a);}`;
+let prog,U={},mesh={};
+function setup(){const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x};
+ prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));['p','n','ip','sc','dir','col'].forEach((a,i)=>gl.bindAttribLocation(prog,i,a));gl.linkProgram(prog);for(const u of['vp','eye','bg','far'])U[u]=gl.getUniformLocation(prog,u);
+ const lathe=(pr,k)=>{const v=[],ix=[];pr.forEach(([r,y,nr,ny])=>{for(let j=0;j<=k;j++){const a=j/k*2*Math.PI,c=Math.cos(a),s=Math.sin(a);v.push(r*c,y,r*s,nr*c,ny,nr*s)}});for(let i=0;i+1<pr.length;i++)for(let j=0;j<k;j++){const a=i*(k+1)+j,b=a+k+1;ix.push(a,b,a+1,a+1,b,b+1)}return[v,ix]};
+ const sph=[];for(let i=0;i<=16;i++){const a=i/16*Math.PI;sph.push([Math.sin(a),-Math.cos(a),Math.sin(a),-Math.cos(a)])}
+ const box=()=>{const v=[],ix=[];for(let a=0;a<3;a++)for(const s of[-1,1]){const n=[0,0,0];n[a]=s;const o=v.length/6;for(const[x,y]of[[-1,-1],[1,-1],[-1,1],[1,1]]){const q=[0,0,0];q[a]=s*.5;q[(a+1)%3]=x*.5;q[(a+2)%3]=y*.5;v.push(...q,...n)}ix.push(o,o+1,o+2,o+2,o+1,o+3)}return[v,ix]};
+ const add=(k,[v,ix])=>{const va=gl.createVertexArray();gl.bindVertexArray(va);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);for(const i of[0,1]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,i*12)}
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);const ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,ib);let o=0;[3,3,3,4].forEach((n,i)=>{gl.enableVertexAttribArray(i+2);gl.vertexAttribPointer(i+2,n,gl.FLOAT,false,52,o);gl.vertexAttribDivisor(i+2,1);o+=n*4});mesh[k]={va,ib,n:ix.length,a:[],b:[]}};
+ add('ball',lathe(sph,24));add('cone',lathe([[0,0,0,-1],[1,0,0,-1],[1,0,.8,.6],[0,1,.8,.6]],20));add('rod',lathe([[1,-.5,1,0],[1,.5,1,0]],10));add('box',box())}
+const put=(k,p,s,d,c,a=1)=>mesh[k][a<1?'b':'a'].push(...p,...s,...d,...c,a);
+const mul=(a,b)=>{const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)o[j*4+i]+=a[k*4+i]*b[j*4+k];return o};
+const sub=(a,b)=>a.map((x,i)=>x-b[i]),addv=(a,b,t=1)=>a.map((x,i)=>x+b[i]*t),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],len=a=>Math.hypot(...a),unit=a=>{const l=len(a)||1;return a.map(x=>x/l)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
+function camera(asp){const e=[cam.r*Math.cos(cam.ph)*Math.sin(cam.th),cam.r*Math.sin(cam.ph),cam.r*Math.cos(cam.ph)*Math.cos(cam.th)],z=unit(e),x=unit(cross([0,1,0],z)),y=cross(z,x),f=1/Math.tan(.36)*Math.min(1,asp*.92),n=.1,F=60;
+ return[e,mul(new Float32Array([f/asp,0,0,0,0,f,0,0,0,0,(F+n)/(n-F),-1,0,0,2*F*n/(n-F),0]),new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1]))]}
+
+// ---- scene ------------------------------------------------------------------------------------------------
+const Q=()=>I?.L||6;
+function place(u,v){                                                     // sheet <-> torus: returns [point, outward normal]
+ const q=Q(),a=u/q*2*Math.PI,b=v/q*2*Math.PI,s=1.12,R=2.55,r=1.15,o=(q-1)/2,n=[Math.cos(b)*Math.cos(a),Math.sin(b),Math.cos(b)*Math.sin(a)],t=[(R+r*Math.cos(b))*Math.cos(a),r*Math.sin(b),(R+r*Math.cos(b))*Math.sin(a)];
+ return[mix([(u-o)*s,0,(v-o)*s],t,m),unit(mix([0,1,0],n,m))]}
+const H=.34;
+function electron(u,v,q,lift=0,al=1){const[p,n]=place(u,v),sg=q?-1:1,d=n.map(x=>x*sg),c=addv(p,d,H+lift),k=q?C.dn:C.up;put('ball',c,[.19,.19,.19],[0,1,0],k,al);put('cone',addv(c,d,.17),[.1,.2,.1],d,k,al);return c}
+function lattice(){const q=Q(),K=4;for(let s=0;s<q*q;s++){const u=Math.floor(s/q),v=s%q;put('ball',place(u,v)[0],[.075,.075,.075],[0,1,0],C.node);
+  for(const[du,dv]of[[1,0],[0,1]]){const w=u+du>=q||v+dv>=q;for(let i=0;i<K;i++){if(w&&m<.02&&i>1)break;const a=place(u+du*i/K,v+dv*i/K)[0],b=place(u+du*(i+1)/K,v+dv*(i+1)/K)[0],d=sub(b,a);put('rod',mix(a,b,.5),[.022,len(d)*1.02,.022],d,C.node,w?Math.max(m,i>1?0:.35):1)}
+   if(w&&m<.02){const x=u-(du?q:0),y=v-(dv?q:0),a=place(x+du*.5,y+dv*.5)[0],b=place(x+du,y+dv)[0],d=sub(b,a);put('rod',mix(a,b,.5),[.022,len(d),.022],d,C.node,.35)}}}}
+function electrons(now){if(!W)return;const q=Q(),N=q*q,t=Math.min(1,(now-anim)/HOP),[a,b,sp,ok]=W.move,moving=t<1;
+ for(let s=0;s<N;s++){const u=Math.floor(s/q),v=s%q,up=W.occ[s],dn=W.occ[N+s],[p,n]=place(u,v),hide=ok?b:a;
+  if(up&&!(moving&&!sp&&s==hide))electron(u,v,0);if(dn&&!(moving&&sp&&s==hide))electron(u,v,1);
+  if(up&&dn&&!(moving&&s==hide))put('rod',p,[.055,2*H,.055],n,C.pair);
+  items.push([p,`site (${u+1}, ${v+1}): ${up&&dn?'↑↓ shared, costs U':up?'↑':dn?'↓':'empty'}`])}
+ if(!moving)return;const at=s=>[Math.floor(s/q),s%q],[u0,v0]=at(a),[u1,v1]=at(b),wr=d=>d>1?d-q:d<-1?d+q:d,du=wr(u1-u0),dv=wr(v1-v0);
+ for(let k=ok?4:0;k>=0;k--){const x=Math.max(0,t-k*.09),e=ok?x*x*(3-2*x):.3*Math.sin(Math.PI*x);let u=u0+du*e,v=v0+dv*e,al=k?.32-.06*k:1;          // accepted: arc with a trail; rejected: a bounce
+  if(m<.5){const f=z=>{if(z>q-.5)z-=q;else if(z<-.5)z+=q;const o=Math.max(0,z-q+1,-z);if(o>0)al*=Math.max(0,1-1.6*o);return z};u=f(u);v=f(v)}
+  if(al>.01)electron(u,v,sp,ok?.45*Math.sin(Math.PI*e):0,Math.min(al,k?.3:1))}}
+function pattern(){const q=Q();if(!W)return;const M=Math.max(.01,...W.corr.slice(1).map(Math.abs)),s=1.0,h=Math.floor((q-1)/2);
+ put('box',[0,0,0],[q*s+.1,.02,q*s+.1],[0,1,0],C.node,.22);
+ for(let k=0;k<q*q;k++){const a=(Math.floor(k/q)+h)%q,b=(k%q+h)%q,v=W.corr[k],goal=k?v/M*1.9:0;bars[k]=(bars[k]??0)+(goal-(bars[k]??0))*.12;const y=bars[k],x=(a-(q-1)/2)*s,z=(b-(q-1)/2)*s,dx=a-h,dy=b-h;
+  if(k)put('box',[x,y/2,z],[.62,Math.max(.02,Math.abs(y)),.62],[0,1,0],v>0?C.up:C.dn);else put('ball',[x,.14,z],[.14,.14,.14],[0,1,0],C.ink2);
+  items.push([[x,y,z],k?`${dx} across, ${dy} down: ${v>0?'+':'−'}${Math.abs(v).toFixed(4)}`:'reference site'])}}
+
+let last=0,vp=null;
+function frame(now){requestAnimationFrame(frame);if(now-last<31)return;const dt=Math.min(100,now-last);last=now;                       // at most about 30 frames/s, to stay light
+ const d=Math.min(devicePixelRatio||1,1.5),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
+ m+=((view=='torus'?1:0)-m)*Math.min(1,dt/260);if(m<.002)m=0;if(auto&&!drag)cam.th+=dt*.00013;for(const k in mesh){mesh[k].a.length=0;mesh[k].b.length=0}items=[];
+ if(view=='spin')pattern();else{lattice();electrons(now)}
+ const[e,M]=camera(w/h);vp=M;gl.viewport(0,0,w,h);gl.clearColor(...C.bg,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.useProgram(prog);gl.uniformMatrix4fv(U.vp,false,M);gl.uniform3fv(U.eye,e);gl.uniform3fv(U.bg,C.bg);gl.uniform1f(U.far,cam.r-1);
+ for(const pass of['a','b']){if(pass=='b'){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false)}
+  for(const k in mesh){const q=mesh[k],L=q[pass];if(!L.length)continue;gl.bindVertexArray(q.va);gl.bindBuffer(gl.ARRAY_BUFFER,q.ib);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(L),gl.DYNAMIC_DRAW);gl.drawElementsInstanced(gl.TRIANGLES,q.n,gl.UNSIGNED_SHORT,0,L.length/13)}}
+ gl.depthMask(true);gl.disable(gl.BLEND);hover()}
+function hover(){const t=$('tip');if(!mouse||drag||!vp){t.style.display='none';return}let best=null;const w=cv.clientWidth,h=cv.clientHeight;for(const[p,s]of items){const q=[0,1,3].map(i=>vp[i]*p[0]+vp[4+i]*p[1]+vp[8+i]*p[2]+vp[12+i]),x=(q[0]/q[2]+1)/2*w,y=(1-q[1]/q[2])/2*h,d=Math.hypot(x-mouse[0],y-mouse[1])+q[2]*.6;if(d<34&&(!best||d<best[0]))best=[d,s]}
+ if(!best){t.style.display='none';return}t.textContent=best[1];t.style.display='block';t.style.left=Math.min(mouse[0]+14,innerWidth-t.offsetWidth-6)+'px';t.style.top=Math.max(6,mouse[1]-30)+'px'}
+
+// ---- controls ---------------------------------------------------------------------------------------------
+let drag=null;const pts=new Map(),lim=()=>{cam.ph=Math.max(-1.45,Math.min(1.45,cam.ph));cam.r=Math.max(5,Math.min(24,cam.r))},rot=v=>{auto=v;$('spin').setAttribute('aria-pressed',v)};rot(auto);
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag=1;rot(false)};cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);if(!pts.size)drag=null};cv.onpointerleave=()=>mouse=null;
+cv.onpointermove=e=>{mouse=[e.clientX,e.clientY];const o=pts.get(e.pointerId);if(!o)return;const gap=()=>{const[a,b]=[...pts.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};if(pts.size==2){const g=gap();pts.set(e.pointerId,mouse);cam.r*=g/Math.max(1,gap())}else{cam.th-=(e.clientX-o[0])*.007;cam.ph+=(e.clientY-o[1])*.007;pts.set(e.pointerId,mouse)}lim()};
+cv.addEventListener('wheel',e=>{e.preventDefault();cam.r*=Math.exp(e.deltaY*.001);lim()},{passive:false});cv.ondblclick=()=>Object.assign(cam,{th:.65,ph:.62,r:11.5});
+cv.onkeydown=e=>{const k={ArrowLeft:['th',-.1],ArrowRight:['th',.1],ArrowUp:['ph',.1],ArrowDown:['ph',-.1],'+':['r',-.7],'=':['r',-.7],'-':['r',.7]}[e.key];if(k){cam[k[0]]+=k[1];lim();rot(false);e.preventDefault()}};
+$('spin').onclick=()=>rot(!auto);for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>{view=b.dataset.v;bars=[];for(const x of document.querySelectorAll('[data-v]'))x.setAttribute('aria-pressed',x==b);legend()};
+function legend(){const L=view=='spin'?[['--up','same direction'],['--dn','opposite direction']]:[['--up','spin ↑'],['--dn','spin ↓'],['--pair','shared site']];$('leg').replaceChildren(...L.map(([c,t])=>{const s=document.createElement('span'),i=document.createElement('i');i.style.background=`var(${c})`;s.append(i,t);return s}));
+ $('help').textContent={flat:'One random sample of the electrons. A hop arcs over; a rejected hop bounces back.',torus:'The same sheet with opposite edges joined, which is how the simulation treats it.',spin:'How spins line up with the grey site, averaged over samples. Alternating bars mean antiferromagnetic order.'}[view]}legend();
+
+// ---- numbers ----------------------------------------------------------------------------------------------
+const mean=(a,k)=>{const v=a.map(r=>r[k]).filter(x=>x!=null);return v.length?v.reduce((p,q)=>p+q,0)/v.length:null};
+function side(){if(!I||!rows.length)return;const l=rows.at(-1),st=rows.filter(r=>r.stage==l.stage&&r.kind==l.kind),b=st.slice(-20),N=I.L**2,x=I.exact[l.U],e=mean(b,'E')/N,s2=mean(b,'S2'),gp=S.gpu;let o=0;for(const[s,,k,n]of I.plan){if(s==l.stage&&k==l.kind)break;o+=n}const tot=I.plan.reduce((a,p)=>a+p[3],0),d=o+l.step+1;
+ $('nE').textContent=e.toFixed(5);$('nX').textContent=x?(x/N).toFixed(5):'none';$('nR').textContent=x?(100*(e-x/N)/Math.abs(x/N)).toFixed(2)+'%':'–';$('nS').textContent=s2==null?'not logged':s2.toFixed(2);$('nD').textContent=(100*mean(b,'D')).toFixed(1)+'%';$('nG').textContent=gp?.util==null?'–':`${gp.util}% · ${gp.temp}°C`;
+ $('prog').style.width=100*Math.min(1,d/tot)+'%';$('state').textContent=d>=tot?'training finished':S.silent>150?`no new steps for ${Math.round(S.silent/60)} min (measuring, or stopped)`:`U/t = ${l.U} · step ${d.toLocaleString()} of ${tot.toLocaleString()} · about ${Math.max(1,Math.round((tot-d)*mean(b,'dt')/60))} min left`+(W?'':' · loading the electrons');
+ const c=$('mini');if(!c.clientWidth)return;const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*r;c.height=h*r;const g=c.getContext('2d');g.scale(r,r);const y=[];for(let i=0;i<st.length;i+=5)y.push(mean(st.slice(i,i+5),'E')/N);const t=y.length>8?y.slice(Math.ceil(y.length*.15)):y,R=x?[...t,x/N]:t;let lo=Math.min(...R),hi=Math.max(...R);const pad=(hi-lo||1e-3)*.12;lo-=pad;hi+=pad;const Y=v=>(hi-v)/(hi-lo)*(h-4)+2;
+ if(x){g.strokeStyle=css('--ink2');g.setLineDash([5,4]);g.beginPath();g.moveTo(0,Y(x/N));g.lineTo(w,Y(x/N));g.stroke();g.setLineDash([])}g.strokeStyle=css('--up');g.lineWidth=2;g.lineJoin='round';g.beginPath();t.forEach((v,i)=>g[i?'lineTo':'moveTo'](t.length>1?i/(t.length-1)*(w-4)+2:w/2,Y(v)));g.stroke();$('cap').textContent=`Energy at U/t = ${l.U}`+(x?', published value dashed':'')}
+function connect(){const ws=new WebSocket(`ws://${location.host}/ws`);ws.onmessage=e=>{const q=JSON.parse(e.data);if(q.type=='init'){I=q;W=null;rows=q.rows;$('ttl').textContent=`${q.L}×${q.L} Hubbard, ${q.ne} ↑ + ${q.ne} ↓ electrons`;side()}else if(q.type=='rows'){rows.push(...q.rows);side()}else if(q.type=='status'){S=q;side()}else if(q.type=='walk'){W=q;anim=performance.now()}};ws.onclose=()=>{$('state').textContent='viewer server disconnected, retrying…';setTimeout(connect,2000)}}
+if(gl){setup();cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',setup);requestAnimationFrame(frame);connect()}else{$('state').textContent='This browser has no WebGL 2. Use the Charts page instead.'}
+</script></body></html>

@@ -1,0 +1,20 @@
+ok U=0 L=4 ne=8 bloch: E_loc -24.0000000..-24.0000000  S^2 local 1.1e-14  params 3586
+   random parameters: translation 3.2e-14, spin swap 1.1e-16, own E_loc vs NetKet 4.8e-14
+ok U=0 L=4 ne=8 free : E_loc -24.0000000..-24.0000000  S^2 local 1.1e-14  params 4258
+   random parameters: translation 3.7e-15, spin swap 1.1e-16, own E_loc vs NetKet 4.0e-15
+ok U=0 L=6 ne=18 bloch: E_loc -56.0000000..-56.0000000  S^2 local 4.5e-14  params 4202
+   random parameters: translation 2.1e-13, spin swap 1.1e-16, own E_loc vs NetKet 2.1e-13
+ok U=0 L=6 ne=18 free : E_loc -56.0000000..-56.0000000  S^2 local 3.4e-14  params 9098
+   random parameters: translation 7.1e-15, spin swap 1.1e-16, own E_loc vs NetKet 3.1e-14
+ok U=0 L=6 ne=16 bloch: E_loc -56.0000000..-56.0000000  S^2 local 1.1e-13  params 4058
+   random parameters: translation 1.1e-13, spin swap 1.1e-16, own E_loc vs NetKet 9.6e-14
+ok U=0 L=6 ne=16 free : E_loc -56.0000000..-56.0000000  S^2 local 4.4e-14  params 8394
+   random parameters: translation 1.4e-14, spin swap 1.1e-16, own E_loc vs NetKet 1.1e-14
+ok (18,18) reference character under C4: -1.000000..-1.000000 (shell analysis: B1)
+ok (18,18) reference character under sv: +1.000000..+1.000000 (shell analysis: B1)
+ok (18,18) reference character under sd: -1.000000..-1.000000 (shell analysis: B1)
+ok C4v projection: all 8 operations give the B1 characters with random parameters
+ok gradient bloch: mismatch 1.0e-08
+ok gradient free: mismatch 1.6e-10
+ok 36x36 float32 slogdet, max error 1.1e-02
+ALL PASS

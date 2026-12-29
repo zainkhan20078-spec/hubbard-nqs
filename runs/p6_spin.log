@@ -1,0 +1,13 @@
+warm start from runs/hubbard_6x6_hf/stageC_sr.msgpack
+{'out': 'runs/p6_spin', 'L': 6, 'ne': 18, 'Us': [8.0], 'stages': 'C', 'adam': 0, 'sr': [150], 'init': 'runs/hubbard_6x6_hf/stageC_sr.msgpack', 'features': 32, 'blocks': 2, 'n_det': 2, 'orbitals': 'bloch', 'pg': 'none', 'det2': 0.0, 'n_samples': 2048, 'n_chains': 64, 'chunk': 512, 'sweep': 72, 'discard': 2, 'p_swap': 0.3, 'lr_adam': 0.001, 'lr_sr': 0.03, 'clip': 1.0, 'diag_shift': 0.001, 'spin_pen': 0.1, 'snap': [], 'seed': 11}
+online_statistics: chain_length=32, exponential moving average window: 50, decay=0.500
+[C U=8 sr      0] E/N=-0.527044(0.000412) rel=+1.39e-03 var/N=0.0052 D=0.0549 Rhat=1.042 acc=0.19 S2=0.399 48.72s vram=1.08G
+[C U=8 sr     20] E/N=-0.526691(0.000484) rel=+2.06e-03 var/N=0.0059 D=0.0538 Rhat=1.040 acc=0.19 S2=0.533 6.88s vram=1.09G
+[C U=8 sr     40] E/N=-0.527225(0.000371) rel=+1.05e-03 var/N=0.0042 D=0.0536 Rhat=1.035 acc=0.18 S2=0.224 7.32s vram=1.09G
+[C U=8 sr     60] E/N=-0.527118(0.000292) rel=+1.25e-03 var/N=0.0028 D=0.0533 Rhat=1.032 acc=0.18 S2=0.213 6.90s vram=1.09G
+[C U=8 sr     80] E/N=-0.527576(0.000237) rel=+3.82e-04 var/N=0.0033 D=0.0537 Rhat=1.020 acc=0.17 S2=0.080 7.30s vram=1.09G
+[C U=8 sr    100] E/N=-0.527116(0.000319) rel=+1.25e-03 var/N=0.0046 D=0.0547 Rhat=1.028 acc=0.17 S2=-0.008 7.29s vram=1.09G
+[C U=8 sr    120] E/N=-0.527211(0.000256) rel=+1.07e-03 var/N=0.0034 D=0.0556 Rhat=1.020 acc=0.17 S2=0.045 7.26s vram=1.09G
+[C U=8 sr    140] E/N=-0.527027(0.000261) rel=+1.42e-03 var/N=0.0032 D=0.0549 Rhat=1.033 acc=0.17 S2=0.120 7.23s vram=1.09G
+[C U=8 sr    149] E/N=-0.527609(0.000239) rel=+3.20e-04 var/N=0.0033 D=0.0535 Rhat=1.027 acc=0.17 S2=0.095 7.29s vram=1.09G
+done: wall 18.8 min, peak VRAM 1.09 GiB, params 44522, OOM events 0

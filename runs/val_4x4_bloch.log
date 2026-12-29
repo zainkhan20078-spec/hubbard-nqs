@@ -1,0 +1,54 @@
+{'out': 'runs/val_4x4_bloch', 'L': 4, 'ne': 8, 'Us': [2.0, 4.0, 8.0], 'stages': 'ABC', 'adam': 100, 'sr': [200, 200, 400], 'init': '', 'features': 32, 'blocks': 2, 'n_det': 2, 'orbitals': 'bloch', 'pg': 'none', 'det2': 0.0, 'n_samples': 2048, 'n_chains': 64, 'chunk': 512, 'sweep': 24, 'discard': 2, 'p_swap': 0.3, 'lr_adam': 0.001, 'lr_sr': 0.1, 'clip': 1.0, 'diag_shift': 0.001, 'snap': [0.05, 0.1, 0.25, 0.5], 'seed': 0}
+[A U=2 adam    0] E/N=-1.069275(0.003444) rel=+5.05e-02 var/N=0.3291 D=0.2154 Rhat=1.022 acc=0.44 12.19s vram=0.16G
+[A U=2 adam   20] E/N=-1.124420(0.000798) rel=+1.49e-03 var/N=0.0190 D=0.1553 Rhat=1.017 acc=0.35 0.54s vram=0.16G
+[A U=2 adam   40] E/N=-1.125278(0.000679) rel=+7.28e-04 var/N=0.0132 D=0.1597 Rhat=1.016 acc=0.35 0.57s vram=0.16G
+[A U=2 adam   60] E/N=-1.125109(0.000388) rel=+8.79e-04 var/N=0.0044 D=0.1582 Rhat=1.014 acc=0.34 0.55s vram=0.16G
+[A U=2 adam   80] E/N=-1.124779(0.000375) rel=+1.17e-03 var/N=0.0061 D=0.1598 Rhat=1.017 acc=0.35 0.56s vram=0.16G
+[A U=2 adam   99] E/N=-1.124316(0.000484) rel=+1.58e-03 var/N=0.0082 D=0.1657 Rhat=1.011 acc=0.38 0.59s vram=0.16G
+online_statistics: chain_length=32, exponential moving average window: 50, decay=0.500
+[A U=2 sr      0] E/N=-1.126255(0.000571) rel=-1.39e-04 var/N=0.0103 D=0.1599 Rhat=1.016 acc=0.37 11.75s vram=0.73G
+[A U=2 sr     20] E/N=-1.125540(0.000192) rel=+4.96e-04 var/N=0.0012 D=0.1586 Rhat=1.017 acc=0.36 0.63s vram=0.73G
+[A U=2 sr     40] E/N=-1.125682(0.000197) rel=+3.70e-04 var/N=0.0014 D=0.1590 Rhat=1.016 acc=0.36 0.61s vram=0.73G
+[A U=2 sr     60] E/N=-1.125749(0.000185) rel=+3.10e-04 var/N=0.0011 D=0.1597 Rhat=1.014 acc=0.36 0.61s vram=0.73G
+[A U=2 sr     80] E/N=-1.125707(0.000195) rel=+3.47e-04 var/N=0.0013 D=0.1629 Rhat=1.015 acc=0.37 0.62s vram=0.73G
+[A U=2 sr    100] E/N=-1.125926(0.000148) rel=+1.53e-04 var/N=0.0008 D=0.1634 Rhat=1.010 acc=0.36 0.63s vram=0.73G
+[A U=2 sr    120] E/N=-1.125982(0.000133) rel=+1.03e-04 var/N=0.0006 D=0.1599 Rhat=1.012 acc=0.35 0.62s vram=0.73G
+[A U=2 sr    140] E/N=-1.125993(0.000131) rel=+9.36e-05 var/N=0.0006 D=0.1584 Rhat=1.012 acc=0.35 0.61s vram=0.73G
+[A U=2 sr    160] E/N=-1.126317(0.000137) rel=-1.94e-04 var/N=0.0005 D=0.1590 Rhat=1.018 acc=0.36 0.61s vram=0.73G
+[A U=2 sr    180] E/N=-1.126030(0.000150) rel=+6.03e-05 var/N=0.0005 D=0.1617 Rhat=1.024 acc=0.36 0.62s vram=0.73G
+[A U=2 sr    199] E/N=-1.125780(0.000134) rel=+2.82e-04 var/N=0.0007 D=0.1595 Rhat=1.013 acc=0.35 0.59s vram=0.73G
+online_statistics: chain_length=32, exponential moving average window: 50, decay=0.500
+[B U=4 sr      0] E/N=-0.808410(0.004071) rel=+5.05e-02 var/N=0.2841 D=0.1588 Rhat=1.039 acc=0.36 6.49s vram=0.73G
+[B U=4 sr     20] E/N=-0.850761(0.000270) rel=+7.10e-04 var/N=0.0024 D=0.1154 Rhat=1.021 acc=0.29 0.75s vram=0.73G
+[B U=4 sr     40] E/N=-0.851009(0.000370) rel=+4.20e-04 var/N=0.0040 D=0.1124 Rhat=1.017 acc=0.27 0.73s vram=0.73G
+[B U=4 sr     60] E/N=-0.851453(0.000222) rel=-1.02e-04 var/N=0.0019 D=0.1159 Rhat=1.021 acc=0.28 0.72s vram=0.73G
+[B U=4 sr     80] E/N=-0.850764(0.000222) rel=+7.07e-04 var/N=0.0018 D=0.1169 Rhat=1.014 acc=0.27 0.74s vram=0.73G
+[B U=4 sr    100] E/N=-0.850942(0.000239) rel=+4.98e-04 var/N=0.0020 D=0.1168 Rhat=1.015 acc=0.27 0.73s vram=0.73G
+[B U=4 sr    120] E/N=-0.851160(0.000224) rel=+2.42e-04 var/N=0.0014 D=0.1110 Rhat=1.021 acc=0.27 0.71s vram=0.73G
+[B U=4 sr    140] E/N=-0.851110(0.000209) rel=+3.00e-04 var/N=0.0015 D=0.1134 Rhat=1.013 acc=0.27 0.71s vram=0.73G
+[B U=4 sr    160] E/N=-0.851154(0.000249) rel=+2.49e-04 var/N=0.0015 D=0.1136 Rhat=1.017 acc=0.27 0.72s vram=0.73G
+[B U=4 sr    180] E/N=-0.851010(0.000229) rel=+4.18e-04 var/N=0.0016 D=0.1097 Rhat=1.021 acc=0.27 0.72s vram=0.73G
+[B U=4 sr    199] E/N=-0.851184(0.000251) rel=+2.14e-04 var/N=0.0017 D=0.1160 Rhat=1.018 acc=0.28 0.71s vram=0.73G
+online_statistics: chain_length=32, exponential moving average window: 50, decay=0.500
+[C U=8 sr      0] E/N=-0.406760(0.007733) rel=+2.32e-01 var/N=1.0482 D=0.1111 Rhat=1.042 acc=0.26 3.65s vram=0.73G
+[C U=8 sr     20] E/N=-0.525978(0.000920) rel=+6.28e-03 var/N=0.0142 D=0.0608 Rhat=1.046 acc=0.18 0.74s vram=0.73G
+[C U=8 sr     40] E/N=-0.527031(0.000949) rel=+4.30e-03 var/N=0.0256 D=0.0517 Rhat=1.019 acc=0.17 0.76s vram=0.73G
+[C U=8 sr     60] E/N=-0.528237(0.000633) rel=+2.02e-03 var/N=0.0079 D=0.0545 Rhat=1.030 acc=0.17 0.71s vram=0.73G
+[C U=8 sr     80] E/N=-0.526374(0.000799) rel=+5.54e-03 var/N=0.0234 D=0.0581 Rhat=1.012 acc=0.17 0.72s vram=0.73G
+[C U=8 sr    100] E/N=-0.527516(0.000436) rel=+3.38e-03 var/N=0.0075 D=0.0581 Rhat=1.013 acc=0.16 0.73s vram=0.73G
+[C U=8 sr    120] E/N=-0.528563(0.000506) rel=+1.40e-03 var/N=0.0081 D=0.0500 Rhat=1.026 acc=0.16 0.72s vram=0.73G
+[C U=8 sr    140] E/N=-0.527729(0.000446) rel=+2.98e-03 var/N=0.0066 D=0.0517 Rhat=1.017 acc=0.16 0.71s vram=0.73G
+[C U=8 sr    160] E/N=-0.528906(0.000371) rel=+7.54e-04 var/N=0.0042 D=0.0527 Rhat=1.019 acc=0.17 0.71s vram=0.73G
+[C U=8 sr    180] E/N=-0.528613(0.000466) rel=+1.31e-03 var/N=0.0047 D=0.0555 Rhat=1.026 acc=0.16 0.70s vram=0.73G
+[C U=8 sr    200] E/N=-0.528381(0.000613) rel=+1.74e-03 var/N=0.0079 D=0.0560 Rhat=1.030 acc=0.16 0.75s vram=0.73G
+[C U=8 sr    220] E/N=-0.528270(0.000517) rel=+1.95e-03 var/N=0.0065 D=0.0546 Rhat=1.031 acc=0.16 0.72s vram=0.73G
+[C U=8 sr    240] E/N=-0.528809(0.000311) rel=+9.36e-04 var/N=0.0029 D=0.0525 Rhat=1.020 acc=0.15 0.75s vram=0.73G
+[C U=8 sr    260] E/N=-0.528594(0.000359) rel=+1.34e-03 var/N=0.0032 D=0.0550 Rhat=1.026 acc=0.16 0.76s vram=0.73G
+[C U=8 sr    280] E/N=-0.528754(0.000667) rel=+1.04e-03 var/N=0.0115 D=0.0566 Rhat=1.024 acc=0.16 0.72s vram=0.73G
+[C U=8 sr    300] E/N=-0.529270(0.000347) rel=+6.57e-05 var/N=0.0040 D=0.0544 Rhat=1.018 acc=0.16 0.74s vram=0.73G
+[C U=8 sr    320] E/N=-0.529061(0.000453) rel=+4.61e-04 var/N=0.0055 D=0.0545 Rhat=1.013 acc=0.17 0.74s vram=0.73G
+[C U=8 sr    340] E/N=-0.528364(0.000458) rel=+1.78e-03 var/N=0.0041 D=0.0538 Rhat=1.031 acc=0.16 0.73s vram=0.73G
+[C U=8 sr    360] E/N=-0.528475(0.000384) rel=+1.57e-03 var/N=0.0051 D=0.0526 Rhat=1.018 acc=0.15 0.73s vram=0.73G
+[C U=8 sr    380] E/N=-0.528126(0.000505) rel=+2.23e-03 var/N=0.0086 D=0.0537 Rhat=1.017 acc=0.16 0.73s vram=0.73G
+[C U=8 sr    399] E/N=-0.528670(0.000302) rel=+1.20e-03 var/N=0.0034 D=0.0536 Rhat=1.016 acc=0.16 0.71s vram=0.73G
+done: wall 10.7 min, peak VRAM 0.73 GiB, params 42370, OOM events 0

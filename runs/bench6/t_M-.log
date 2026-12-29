@@ -1,0 +1,6 @@
+warm start from runs/d6_one/stageC_sr.msgpack
+{'out': 'runs/bench6/t_M-', 'L': 6, 'ne': 16, 'Us': [8.0], 'stages': 'C', 'adam': 0, 'sr': [14], 'init': 'runs/d6_one/stageC_sr.msgpack', 'features': 32, 'blocks': 2, 'n_det': 2, 'orbitals': 'bloch', 'pg': 'M-', 'det2': 0.0, 'n_samples': 2048, 'n_chains': 64, 'chunk': 512, 'sweep': 72, 'discard': 2, 'p_swap': 0.3, 'lr_adam': 0.001, 'lr_sr': 0.03, 'clip': 1.0, 'diag_shift': 0.01, 'spin_pen': 0.0, 'snap': [], 'seed': 11}
+online_statistics: chain_length=32, exponential moving average window: 50, decay=0.500
+[C U=8 sr      0] E/N=-0.720028(0.000953) rel=+9.86e-03 var/N=0.0595 D=0.0415 Rhat=1.017 acc=0.25 26.77s vram=1.01G
+[C U=8 sr     13] E/N=-0.721091(0.000708) rel=+8.40e-03 var/N=0.0383 D=0.0441 Rhat=1.014 acc=0.26 4.64s vram=1.01G
+done: wall 1.5 min, peak VRAM 1.01 GiB, params 43994, OOM events 0

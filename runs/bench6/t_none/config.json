@@ -1,0 +1,33 @@
+{
+ "out": "runs/bench6/t_none",
+ "L": 6,
+ "ne": 16,
+ "Us": [
+  8.0
+ ],
+ "stages": "C",
+ "adam": 0,
+ "sr": [
+  14
+ ],
+ "init": "runs/d6_one/stageC_sr.msgpack",
+ "features": 32,
+ "blocks": 2,
+ "n_det": 2,
+ "orbitals": "bloch",
+ "pg": "none",
+ "det2": 0.0,
+ "n_samples": 2048,
+ "n_chains": 64,
+ "chunk": 512,
+ "sweep": 72,
+ "discard": 2,
+ "p_swap": 0.3,
+ "lr_adam": 0.001,
+ "lr_sr": 0.03,
+ "clip": 1.0,
+ "diag_shift": 0.01,
+ "spin_pen": 0.0,
+ "snap": [],
+ "seed": 11
+}

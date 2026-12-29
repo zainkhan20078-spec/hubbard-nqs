@@ -1,0 +1,4 @@
+{"orbitals": "bloch", "features": 32, "blocks": 2, "pg": "none", "chunk": 512, "params": 44522, "t_sample": 2.2494492530822754, "t_eloc": 1.1732523441314697, "t_step": 3.480027437210083, "vram": 1.021111249923706, "hops": 85.1640625}
+{"orbitals": "bloch", "features": 48, "blocks": 2, "pg": "none", "chunk": 512, "params": 95082, "t_sample": 2.2773876190185547, "t_eloc": 1.6250758171081543, "t_step": 4.125109752019246, "vram": 1.5343375205993652, "hops": 85.1640625}
+{"orbitals": "bloch", "features": 32, "blocks": 2, "pg": "B1", "chunk": 512, "params": 44522, "t_sample": 8.333334684371948, "t_eloc": 12.966184854507446, "t_step": 21.96124792098999, "vram": 2.5342421531677246, "hops": 85.1640625}
+{"orbitals": "free", "features": 32, "blocks": 2, "pg": "none", "chunk": 512, "params": 49034, "t_sample": 6.768810510635376, "t_eloc": 15.750237703323364, "t_step": 23.152244329452515, "vram": 1.8958287239074707, "hops": 85.4404296875}
